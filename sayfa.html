@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ortak Sepet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>/*STIL*/</style>
+</head>
+<body>
+  <header>
+    <h1>🧺 Ortak Sepet</h1>
+    <p>Birkaç aile birlikte toptan alışveriş yapınca kaç koli alınır, artan mal kime gider, kim kaç para öder? Hepsini adilce hesaplayayım.</p>
+  </header>
+
+  <main>
+    <section class="sol">
+      <div class="kart">
+        <h2>Ürünler</h2>
+        <div class="tablo-kap">
+          <table class="urunler">
+            <thead><tr><th>Ürün</th><th>Birim</th><th>Kolide kaç?</th><th>Koli fiyatı</th><th>Tanesi perakende</th><th></th></tr></thead>
+            <tbody id="urunler"></tbody>
+          </table>
+        </div>
+        <button type="button" id="urunEkle" class="ikinci">+ Ürün ekle</button>
+      </div>
+
+      <div class="kart">
+        <h2>Kim ne istiyor?</h2>
+        <div class="tablo-kap"><table class="siparis" id="siparis"></table></div>
+        <button type="button" id="aileEkle" class="ikinci">+ Aile ekle</button>
+      </div>
+
+      <div class="kart">
+        <h2>Ayarlar</h2>
+        <div class="izgara">
+          <label>Ortak masraf (nakliye vb., TL) <input id="masraf" inputmode="decimal"></label>
+          <fieldset class="secim">
+            <legend>Koli dolmayınca artan mal</legend>
+            <label class="radyo"><input type="radio" name="artan" value="dagit"> İsteyenlere bölüşülsün</label>
+            <label class="radyo"><input type="radio" name="artan" value="ortak"> Ortakta kalsın</label>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="kart islemler">
+        <button type="button" id="ornek" class="ikinci">Örnek koy</button>
+        <button type="button" id="yedekAl" class="ikinci">Yedek al</button>
+        <label class="ikinci dugme">Yedek yükle<input id="yedekYukle" type="file" accept="application/json,.json"></label>
+        <button type="button" id="sifirla" class="ikinci tehlike">Siparişleri sil</button>
+        <p class="not" id="islemYazi">Her şey sadece bu tarayıcıda duruyor.</p>
+      </div>
+    </section>
+
+    <section class="sag">
+      <div class="kart ozet" id="ozet"></div>
+      <div class="kart">
+        <h2>Kim ne ödeyecek?</h2>
+        <div class="tablo-kap"><table class="hesap" id="hesap"></table></div>
+      </div>
+      <div class="kart">
+        <h2>Koliler</h2>
+        <ol id="koliler" class="koliler"></ol>
+      </div>
+      <div class="kart">
+        <h2>Gruba gönderilecek özet</h2>
+        <textarea id="metin" rows="10" readonly aria-label="Özet metni"></textarea>
+        <button type="button" id="kopyala" class="ikinci">📋 Kopyala</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">/*BETIK*/</script>
+</body>
+</html>

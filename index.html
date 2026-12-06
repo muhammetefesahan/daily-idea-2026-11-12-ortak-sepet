@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
 <html lang="tr">
 <head>
   <meta charset="utf-8">
@@ -6,7 +7,94 @@
   <title>Ortak Sepet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+:root {
+  --ink: #0d0709; --ink2: #1a0d10; --border: #3a1a1e; --cream: #fff1d2;
+  --gold: #ffcf3a; --red: #c8322b; --teal: #5fd7ff; --green: #5fcf7a; --orange: #ff8a3d;
+  --soft: #c9b9a0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--cream); font-family: Rubik, system-ui, sans-serif; }
+header { padding: 22px 28px 6px; }
+h1 { margin: 0; font-size: 30px; font-weight: 800; color: var(--green); }
+header p { margin: 6px 0 0; color: var(--soft); }
+main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; padding: 14px 28px 28px; align-items: start; }
+.sol, .sag { min-width: 0; }
+.kart { background: var(--ink2); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; min-width: 0; }
+.kart h2 { margin: 0 0 12px; font-size: 18px; color: var(--gold); }
+.not { color: var(--soft); font-size: 13px; margin: 10px 0 0; }
+
+button, .dugme { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 9px 14px; cursor: pointer; background: var(--green); color: var(--ink); }
+button:hover, .dugme:hover { filter: brightness(1.12); }
+.ikinci { background: var(--ink); color: var(--cream); border: 1px solid var(--border); }
+.tehlike { color: #ff8f86; }
+.dugme input { display: none; }
+input, textarea { font: inherit; color: var(--cream); background: var(--ink); border: 1px solid var(--border); border-radius: 10px; padding: 7px 8px; width: 100%; min-width: 0; }
+textarea { font-size: 14px; line-height: 1.4; resize: vertical; margin-bottom: 10px; }
+input:focus, textarea:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+input.hatali { border-color: var(--red); }
+input[type=radio] { width: auto; accent-color: var(--green); }
+label { display: grid; gap: 4px; font-size: 13px; color: var(--soft); min-width: 0; }
+.izgara { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+fieldset.secim { border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; margin: 0; }
+fieldset.secim legend { font-size: 13px; color: var(--soft); padding: 0 4px; }
+label.radyo { display: flex; align-items: center; gap: 8px; color: var(--cream); font-size: 14px; margin: 4px 0; }
+
+.tablo-kap { overflow-x: auto; margin-bottom: 10px; }
+table { width: 100%; border-collapse: separate; border-spacing: 0 5px; font-size: 14px; }
+th { text-align: left; font-size: 12px; color: var(--soft); font-weight: 600; padding: 0 5px 0 0; white-space: nowrap; }
+td { padding: 0 5px 0 0; }
+.urunler { min-width: 620px; }
+.urunler td:first-child { width: 28%; }
+.urunler input { padding: 6px; }
+.urunler td:nth-child(n+3):nth-child(-n+5) input { text-align: right; }
+.siparis input { width: 64px; text-align: right; padding: 5px 6px; }
+.siparis th:first-child, .siparis td:first-child { position: sticky; left: 0; background: var(--ink2); z-index: 1; }
+.siparis td:first-child input { width: 110px; text-align: left; }
+.siparis th { max-width: 90px; white-space: normal; line-height: 1.15; vertical-align: bottom; }
+.sil { background: none; border: 0; color: var(--soft); padding: 2px 6px; font-size: 18px; }
+
+.ozet { border-color: var(--green); }
+.dev { font-size: 46px; font-weight: 800; color: var(--green); line-height: 1.05; }
+.dev small { font-size: 17px; color: var(--cream); font-weight: 600; }
+.kutular { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.kutular div { background: var(--ink); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+.kutular b { display: block; font-size: 19px; font-weight: 800; }
+.kutular span { font-size: 12px; color: var(--soft); }
+
+.hesap { font-variant-numeric: tabular-nums; border-spacing: 0; }
+.hesap th, .hesap td { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+.hesap th:first-child, .hesap td:first-child { text-align: left; }
+.hesap td.yesil { color: var(--green); font-weight: 700; }
+.hesap td.kirmizi { color: #ff8f86; font-weight: 700; }
+.hesap tfoot td { font-weight: 800; border-bottom: 0; }
+
+.koliler { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.koliler li { background: var(--ink); border: 1px solid var(--border); border-radius: 12px; padding: 9px 12px; font-size: 14px; }
+.koliler li.pahali { border-color: #8a2a22; }
+.koliler .ust { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; }
+.koliler .alt { color: var(--soft); font-size: 13px; margin-top: 3px; }
+.koliler .uyari { color: #ff8f86; font-size: 13px; margin-top: 4px; }
+.koliler .ipucu { color: var(--gold); font-size: 13px; margin-top: 4px; }
+.islemler { display: flex; flex-wrap: wrap; gap: 8px; }
+.islemler .not { flex-basis: 100%; }
+
+@media (max-width: 1000px) {
+  header { padding: 18px 16px 4px; }
+  main { grid-template-columns: minmax(0, 1fr); padding: 12px 16px 24px; }
+  .sag { display: contents; }
+  .sag .ozet { order: -2; }
+  .sag .ozet + .kart { order: -1; }
+}
+@media (max-width: 520px) {
+  .hesap th:nth-child(2), .hesap td:nth-child(2), .hesap th:nth-child(3), .hesap td:nth-child(3), .hesap th:nth-child(5), .hesap td:nth-child(5) { display: none; }
+  .hesap th, .hesap td { padding: 6px 4px; font-size: 13px; }
+  .izgara { grid-template-columns: minmax(0, 1fr); }
+  .kutular { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .dev { font-size: 38px; }
+}
+</style>
 </head>
 <body>
   <header>
@@ -72,6 +160,277 @@
     </section>
   </main>
 
-  <script type="module" src="app.mjs"></script>
+  <script type="module">
+// ---- core.mjs ----
+const __core = (() => {
+// Ortak Sepet: birkaç aile birlikte toptan alışveriş yapınca kim kaç koli, kim ne öder?
+// Para her yerde kuruş (tam sayı). Yuvarlarken "en büyük kalan" yöntemiyle toplam her zaman tam tutar.
+
+// Bir tutarı ağırlıklara göre tam sayılara böl; toplam tam olarak 'toplam' olur.
+function enBuyukKalan(toplam, agirliklar) {
+  const W = agirliklar.reduce((a, b) => a + b, 0);
+  if (W <= 0) return agirliklar.map(() => 0);
+  const ham = agirliklar.map(w => (toplam * w) / W);
+  const taban = ham.map(Math.floor);
+  let kalan = toplam - taban.reduce((a, b) => a + b, 0);
+  const sira = ham.map((h, i) => [h - taban[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+  for (const [, i] of sira) { if (kalan <= 0) break; taban[i]++; kalan--; }
+  return taban;
+}
+
+// --- Bir ürün ---
+// urun: { ad, birim, koliAdet (bir kolide kaç birim), koliFiyat (kuruş), perakende (kuruş/birim) }
+// istekler: her ailenin istediği birim sayısı
+// artan: 'dagit' (artan birimler isteyenlere bölüştürülür, herkes aldığı kadar öder)
+//        'ortak' (kimse fazladan mal almaz; artanın parası isteyenlere bölünür, artan mal ortakta kalır)
+function urunHesabi(urun, istekler, artan = 'dagit') {
+  const T = istekler.reduce((a, b) => a + b, 0);
+  const koli = T > 0 ? Math.ceil(T / urun.koliAdet) : 0;
+  const alinan = koli * urun.koliAdet;
+  const fazla = alinan - T;
+  const maliyet = koli * urun.koliFiyat;
+  let alacak = istekler.slice();
+  if (artan === 'dagit' && fazla > 0) {
+    const ek = enBuyukKalan(fazla, istekler);
+    alacak = istekler.map((q, i) => q + ek[i]);
+  }
+  const odeme = enBuyukKalan(maliyet, artan === 'dagit' ? alacak : istekler);
+  const perakendeToplam = T * urun.perakende;
+  return {
+    T, koli, alinan, fazla, maliyet, alacak, odeme,
+    birimToptan: urun.koliFiyat / urun.koliAdet,
+    perakendeToplam,
+    // Koli dolmadığı için toptan almak perakendeden pahalıya mı geliyor?
+    pahali: maliyet > perakendeToplam,
+    tamKoliIcin: fazla,                     // bu kadar birim daha istenirse artan kalmaz
+  };
+}
+
+// --- Bütün alışveriş ---
+// aileler: [{ ad }], siparis[aile][urun] = birim sayısı, ortakMasraf: nakliye vb. (kuruş)
+function hesapla({ urunler, aileler, siparis, ortakMasraf = 0, artan = 'dagit' }) {
+  const n = aileler.length;
+  const urunSonuc = urunler.map((u, j) => urunHesabi(u, aileler.map((_, i) => Math.max(0, Math.round(siparis[i]?.[j] || 0))), artan));
+  const araToplam = aileler.map((_, i) => urunSonuc.reduce((s, r) => s + r.odeme[i], 0));
+  // Ortak masrafı herkesin alışveriş tutarına göre böl
+  const masrafPay = enBuyukKalan(Math.max(0, Math.round(ortakMasraf)), araToplam.some(x => x > 0) ? araToplam : aileler.map(() => 1));
+  // Tasarrufu, ailenin eline geçen malın perakende değeriyle karşılaştırıyorum.
+  // (Artan dağıtılınca bazı aileler istediğinden fazla alıyor; sadece istediklerine bakmak onları zararda gösterirdi.)
+  const aileSonuc = aileler.map((a, i) => {
+    const perakende = urunler.reduce((s, u, j) => s + urunSonuc[j].alacak[i] * u.perakende, 0);
+    const istedigi = urunler.reduce((s, u, j) => s + Math.max(0, Math.round(siparis[i]?.[j] || 0)) * u.perakende, 0);
+    const odeyecek = araToplam[i] + (n ? masrafPay[i] : 0);
+    return { ad: a.ad, araToplam: araToplam[i], masraf: masrafPay[i], odeyecek, perakende, istedigi, fazlaDeger: perakende - istedigi, tasarruf: perakende - odeyecek };
+  });
+  const toplamOdeme = aileSonuc.reduce((s, a) => s + a.odeyecek, 0);
+  const toplamPerakende = aileSonuc.reduce((s, a) => s + a.perakende, 0);
+  return {
+    urunSonuc, aileSonuc, toplamOdeme, toplamPerakende,
+    tasarruf: toplamPerakende - toplamOdeme,
+    tasarrufOrani: toplamPerakende > 0 ? (toplamPerakende - toplamOdeme) / toplamPerakende : 0,
+    koliToplam: urunSonuc.reduce((s, r) => s + r.koli, 0),
+  };
+}
+
+const tl = k => (k / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+
+// "149,90" / "1.250" -> kuruş
+function kurus(yazi) {
+  let s = String(yazi).trim().replace(/\s|TL|₺/gi, '');
+  if (!s) return null;
+  if (/,\d{1,2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  if (!/^\d+(\.\d{1,2})?$/.test(s)) return null;
+  return Math.round(parseFloat(s) * 100);
+}
+
+// --- Uydurma örnek: bir apartmanın ortak alışverişi (fiyatlar uydurma) ---
+const ORNEK = {
+  urunler: [
+    { ad: 'Pirinç', birim: 'kg', koliAdet: 10, koliFiyat: 52000, perakende: 6500 },
+    { ad: 'Ayçiçek yağı 5 L', birim: 'bidon', koliAdet: 4, koliFiyat: 128000, perakende: 39900 },
+    { ad: 'Un', birim: 'kg', koliAdet: 25, koliFiyat: 50000, perakende: 2800 },
+    { ad: 'Makarna 500 g', birim: 'paket', koliAdet: 20, koliFiyat: 36000, perakende: 2500 },
+    { ad: 'Çay 1 kg', birim: 'paket', koliAdet: 6, koliFiyat: 108000, perakende: 22500 },
+    { ad: 'Salça 830 g', birim: 'kavanoz', koliAdet: 12, koliFiyat: 102000, perakende: 11900 },
+  ],
+  aileler: [{ ad: '1. daire' }, { ad: '2. daire' }, { ad: '3. daire' }, { ad: '4. daire' }, { ad: '5. daire' }, { ad: '6. daire' }],
+  siparis: [
+    [5, 1, 5, 10, 1, 2],
+    [10, 2, 10, 6, 1, 3],
+    [3, 1, 0, 8, 2, 1],
+    [8, 1, 10, 4, 1, 2],
+    [2, 0, 5, 6, 0, 1],
+    [6, 2, 5, 10, 1, 2],
+  ],
+  ortakMasraf: 30000,
+  artan: 'dagit',
+};
+
+function yedekAl(v) { return JSON.stringify({ tur: 'ortak-sepet', surum: 1, ...v }, null, 2); }
+function yedekOku(metin) {
+  const d = JSON.parse(metin);
+  if (d?.tur !== 'ortak-sepet' || !Array.isArray(d.urunler) || !Array.isArray(d.aileler)) throw new Error('Bu dosya bir Ortak Sepet yedeği değil.');
+  const tam = (x, a, b, v) => (Number.isInteger(x) && x >= a && x <= b ? x : v);
+  const urunler = d.urunler.slice(0, 30).map(u => ({
+    ad: String(u?.ad || 'Ürün').slice(0, 40), birim: String(u?.birim || 'adet').slice(0, 12),
+    koliAdet: tam(u?.koliAdet, 1, 10000, 1), koliFiyat: tam(u?.koliFiyat, 0, 1e9, 0), perakende: tam(u?.perakende, 0, 1e9, 0),
+  }));
+  const aileler = d.aileler.slice(0, 200).map(a => ({ ad: String(a?.ad || 'Aile').slice(0, 30) }));
+  const siparis = aileler.map((_, i) => urunler.map((_, j) => tam(d.siparis?.[i]?.[j], 0, 10000, 0)));
+  return { urunler, aileler, siparis, ortakMasraf: tam(d.ortakMasraf, 0, 1e9, 0), artan: d.artan === 'ortak' ? 'ortak' : 'dagit' };
+}
+
+return { ORNEK, enBuyukKalan, hesapla, kurus, tl, urunHesabi, yedekAl, yedekOku };
+})();
+// ---- app.mjs ----
+const { hesapla, tl, kurus, ORNEK, yedekAl, yedekOku } = __core;
+
+const $ = id => document.getElementById(id);
+const ANAHTAR = 'ortak-sepet-v1';
+let veri = structuredClone(ORNEK);
+
+function kaydet() { try { localStorage.setItem(ANAHTAR, yedekAl(veri)); } catch { /* özel pencere */ } }
+function yukle() { try { const m = localStorage.getItem(ANAHTAR); if (m) veri = yedekOku(m); } catch { /* bozuk */ } }
+
+const kacama = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const tlKutu = k => (k / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\./g, '');
+const yuzde = x => `%${(x * 100).toLocaleString('tr-TR', { maximumFractionDigits: 1 })}`;
+
+// ---------- Ürün tablosu ----------
+function urunleriCiz() {
+  const tb = $('urunler');
+  tb.innerHTML = '';
+  veri.urunler.forEach((u, j) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><input maxlength="40" value="${kacama(u.ad)}" aria-label="${j + 1}. ürün adı"></td>
+      <td><input maxlength="12" value="${kacama(u.birim)}" aria-label="${j + 1}. ürün birimi"></td>
+      <td><input type="number" min="1" step="1" value="${u.koliAdet}" aria-label="${j + 1}. ürün kolide kaç birim"></td>
+      <td><input inputmode="decimal" value="${tlKutu(u.koliFiyat)}" aria-label="${j + 1}. ürün koli fiyatı"></td>
+      <td><input inputmode="decimal" value="${tlKutu(u.perakende)}" aria-label="${j + 1}. ürün perakende birim fiyatı"></td>
+      <td><button class="sil" aria-label="${j + 1}. ürünü sil">×</button></td>`;
+    const [ad, birim, koliAdet, koliFiyat, perakende] = tr.querySelectorAll('input');
+    ad.oninput = () => { u.ad = ad.value.trim() || 'Ürün'; kaydet(); siparisCiz(); hesap(); };
+    birim.oninput = () => { u.birim = birim.value.trim() || 'adet'; kaydet(); hesap(); };
+    koliAdet.oninput = () => { const v = Math.round(+koliAdet.value), iyi = v >= 1 && v <= 10000; koliAdet.classList.toggle('hatali', !iyi); if (iyi) { u.koliAdet = v; kaydet(); hesap(); } };
+    for (const [el, alan] of [[koliFiyat, 'koliFiyat'], [perakende, 'perakende']]) {
+      el.oninput = () => { const k = kurus(el.value); el.classList.toggle('hatali', k === null); if (k !== null) { u[alan] = k; kaydet(); hesap(); } };
+    }
+    tr.querySelector('.sil').onclick = () => { veri.urunler.splice(j, 1); veri.siparis.forEach(s => s.splice(j, 1)); kaydet(); hepsi(); };
+    tb.append(tr);
+  });
+}
+$('urunEkle').onclick = () => {
+  if (veri.urunler.length >= 30) return;
+  veri.urunler.push({ ad: `Ürün ${veri.urunler.length + 1}`, birim: 'adet', koliAdet: 12, koliFiyat: 12000, perakende: 1200 });
+  veri.siparis.forEach(s => s.push(0));
+  kaydet(); hepsi();
+};
+
+// ---------- Sipariş tablosu ----------
+function siparisCiz() {
+  const t = $('siparis');
+  t.innerHTML = `<thead><tr><th>Aile</th>${veri.urunler.map(u => `<th>${kacama(u.ad)}</th>`).join('')}<th></th></tr></thead><tbody></tbody>`;
+  const tb = t.querySelector('tbody');
+  veri.aileler.forEach((a, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><input maxlength="30" value="${kacama(a.ad)}" aria-label="${i + 1}. aile adı"></td>`
+      + veri.urunler.map((u, j) => `<td><input type="number" min="0" step="1" value="${veri.siparis[i][j] || 0}" data-j="${j}" aria-label="${kacama(a.ad)} ${kacama(u.ad)}"></td>`).join('')
+      + `<td><button class="sil" aria-label="${i + 1}. aileyi sil">×</button></td>`;
+    const [ad, ...miktarlar] = tr.querySelectorAll('input');
+    ad.oninput = () => { a.ad = ad.value.trim() || `Aile ${i + 1}`; kaydet(); hesap(); };
+    for (const el of miktarlar) el.oninput = () => {
+      const v = Math.round(+el.value), iyi = el.value !== '' && v >= 0 && v <= 10000;
+      el.classList.toggle('hatali', !iyi);
+      if (iyi) { veri.siparis[i][+el.dataset.j] = v; kaydet(); hesap(); }
+    };
+    tr.querySelector('.sil').onclick = () => { veri.aileler.splice(i, 1); veri.siparis.splice(i, 1); kaydet(); hepsi(); };
+    tb.append(tr);
+  });
+}
+$('aileEkle').onclick = () => {
+  if (veri.aileler.length >= 200) return;
+  veri.aileler.push({ ad: `${veri.aileler.length + 1}. aile` });
+  veri.siparis.push(veri.urunler.map(() => 0));
+  kaydet(); siparisCiz(); hesap();
+};
+
+// ---------- Ayarlar ----------
+$('masraf').oninput = () => { const v = $('masraf').value.trim(), k = v ? kurus(v) : 0; $('masraf').classList.toggle('hatali', k === null); if (k !== null) { veri.ortakMasraf = k; kaydet(); hesap(); } };
+document.querySelectorAll('input[name=artan]').forEach(r => r.onchange = () => { veri.artan = r.value; kaydet(); hesap(); });
+function ayarDoldur() {
+  $('masraf').value = veri.ortakMasraf ? tlKutu(veri.ortakMasraf) : '';
+  document.querySelectorAll('input[name=artan]').forEach(r => { r.checked = r.value === veri.artan; });
+}
+
+// ---------- Sonuçlar ----------
+function hesap() {
+  const r = hesapla(veri);
+  $('ozet').innerHTML = `<h2>Ortak sepet</h2>
+    <div class="dev">${tl(r.tasarruf)} <small>tasarruf (${yuzde(r.tasarrufOrani)})</small></div>
+    <div class="kutular">
+      <div><b>${tl(r.toplamOdeme)}</b><span>toplam ödenecek</span></div>
+      <div><b>${tl(r.toplamPerakende)}</b><span>aynı mal markette</span></div>
+      <div><b>${r.koliToplam} koli</b><span>${veri.aileler.length} aile, ${veri.urunler.length} ürün</span></div>
+    </div>
+    <p class="not">${veri.artan === 'dagit' ? 'Koli dolmayınca artan mal isteyenlere istedikleri oranda bölüşülüyor; herkes eline geçen malın parasını ödüyor.' : 'Koli dolmayınca artan mal ortakta kalıyor; parası isteyenlere istedikleri oranda bölünüyor.'}</p>`;
+
+  $('hesap').innerHTML = `<thead><tr><th>Aile</th><th>Mal</th><th>Masraf payı</th><th>Ödeyecek</th><th>Markette</th><th>Tasarruf</th></tr></thead><tbody>`
+    + r.aileSonuc.map(a => `<tr><td>${kacama(a.ad)}</td><td>${tl(a.araToplam)}</td><td>${tl(a.masraf)}</td><td><b>${tl(a.odeyecek)}</b></td><td>${tl(a.perakende)}</td><td class="${a.tasarruf >= 0 ? 'yesil' : 'kirmizi'}">${tl(a.tasarruf)}</td></tr>`).join('')
+    + `</tbody><tfoot><tr><td>Toplam</td><td></td><td>${tl(veri.ortakMasraf)}</td><td>${tl(r.toplamOdeme)}</td><td>${tl(r.toplamPerakende)}</td><td class="yesil">${tl(r.tasarruf)}</td></tr></tfoot>`;
+
+  $('koliler').innerHTML = veri.urunler.map((u, j) => {
+    const s = r.urunSonuc[j];
+    if (!s.T) return `<li><div class="ust"><span>${kacama(u.ad)}</span><span>—</span></div><div class="alt">Kimse istemedi.</div></li>`;
+    const dagilim = veri.aileler.map((a, i) => s.alacak[i] ? `${kacama(a.ad)}: ${s.alacak[i]}` : '').filter(Boolean).join(' · ');
+    return `<li class="${s.pahali ? 'pahali' : ''}"><div class="ust"><span>${kacama(u.ad)}</span><span>${s.koli} koli · ${tl(s.maliyet)}</span></div>
+      <div class="alt">İstenen ${s.T} ${kacama(u.birim)}, alınan ${s.alinan}. ${dagilim}</div>
+      ${s.pahali ? `<div class="uyari">⚠️ Koli dolmadığı için bu ürün toptan ${tl(s.maliyet)}, markette ${tl(s.perakendeToplam)}. Toptan almak pahalıya geliyor.</div>` : ''}
+      ${s.fazla ? `<div class="ipucu">💡 ${s.fazla} ${kacama(u.birim)} daha isteyen olursa koli tam dolar, artan kalmaz.</div>` : ''}</li>`;
+  }).join('');
+
+  $('metin').value = ozetMetni(r);
+}
+
+function ozetMetni(r) {
+  const satir = ['🧺 Ortak alışveriş özeti', ''];
+  veri.urunler.forEach((u, j) => { const s = r.urunSonuc[j]; if (s.koli) satir.push(`• ${u.ad}: ${s.koli} koli (${s.alinan} ${u.birim})`); });
+  satir.push('', 'Kim ne ödeyecek:');
+  r.aileSonuc.forEach(a => satir.push(`• ${a.ad}: ${tl(a.odeyecek)}`));
+  satir.push('', `Toplam: ${tl(r.toplamOdeme)} · Markete göre tasarruf: ${tl(r.tasarruf)} (${yuzde(r.tasarrufOrani)})`);
+  if (veri.ortakMasraf) satir.push(`Ortak masraf ${tl(veri.ortakMasraf)}, alışveriş tutarına göre bölündü.`);
+  return satir.join('\n');
+}
+$('kopyala').onclick = async () => {
+  try { await navigator.clipboard.writeText($('metin').value); $('kopyala').textContent = '✓ Kopyalandı'; }
+  catch { $('metin').select(); $('kopyala').textContent = 'Seçildi, kopyalayabilirim'; }
+  setTimeout(() => { $('kopyala').textContent = '📋 Kopyala'; }, 1800);
+};
+
+// ---------- Örnek, yedek, sıfırla ----------
+function hepsi() { urunleriCiz(); siparisCiz(); ayarDoldur(); hesap(); }
+$('ornek').onclick = () => { veri = structuredClone(ORNEK); kaydet(); hepsi(); $('islemYazi').textContent = 'Örnek yüklendi. Ürünler, fiyatlar ve siparişler uydurma.'; };
+$('yedekAl').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([yedekAl(veri)], { type: 'application/json' }));
+  a.download = 'ortak-sepet-yedek.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('yedekYukle').onchange = async ev => {
+  const f = ev.target.files[0];
+  if (!f) return;
+  try { veri = yedekOku(await f.text()); kaydet(); hepsi(); $('islemYazi').textContent = `Yedek yüklendi: ${veri.urunler.length} ürün, ${veri.aileler.length} aile.`; }
+  catch (err) { $('islemYazi').textContent = err instanceof SyntaxError ? 'Bu dosyayı okuyamadım.' : err.message; }
+  ev.target.value = '';
+};
+$('sifirla').onclick = () => {
+  if (!confirm('Bütün siparişler sıfırlansın mı? Ürünler ve aileler kalır.')) return;
+  veri.siparis = veri.aileler.map(() => veri.urunler.map(() => 0)); kaydet(); hepsi();
+  $('islemYazi').textContent = 'Siparişler sıfırlandı.';
+};
+
+if (!new URLSearchParams(location.search).has('ornek')) yukle();
+hepsi();
+</script>
 </body>
 </html>

@@ -8,7 +8,7 @@ Aklıma bu geldi: birkaç aile parayı birleştirip toptancıdan koli koli alı�
 
 ## Ben nasıl kullanıyorum?
 
-1. Klasörde `python3 -m http.server 8000` komutunu çalıştırıp tarayıcıda `http://localhost:8000` adresini açıyorum. (`?ornek` eklersem uydurma örnek açılıyor.)
+1. `index.html` dosyasına çift tıklıyorum; sayfa tarayıcıda açılıyor, sunucu gerekmiyor. (Adres çubuğundaki adresin sonuna `?ornek` eklersem uydurma örnek açılıyor.)
 2. **Ürünler** tablosuna ürünü, kolide kaç birim olduğunu, koli fiyatını ve marketteki tane fiyatını yazıyorum.
 3. **Kim ne istiyor?** tablosuna her ailenin kaç birim istediğini yazıyorum.
 4. **Ayarlar** kısmında ortak masrafı (nakliye vb.) ve koli dolmayınca artan malın ne olacağını seçiyorum:
@@ -20,6 +20,7 @@ Her şey sadece kendi tarayıcımda duruyor. İstersem **Yedek al** ile JSON dos
 
 ## Ben içeride ne yaptım?
 
+- **Tek dosya:** `index.html` her şeyin içine gömülü olduğu tek bir dosya, çift tıklayınca açılsın diye (tarayıcılar dosyadan açılan sayfada ayrı JavaScript modül dosyasını yüklemiyor). Sayfanın iskeleti `sayfa.html`'de, stiller `style.css`'te, kod `core.mjs` ve `app.mjs`'te; `node yap.mjs` bunları birleştirip `index.html`'i üretiyor. Kaynaklardan birini değiştirirsem `node yap.mjs`'i yeniden çalıştırıyorum.
 - `core.mjs` bütün hesabı yapıyor, `app.mjs` sadece ekranı çiziyor.
 - Para her yerde **kuruş** olarak tam sayı tutuluyor. Ondalık hatası olmasın diye.
 - Bir tutarı paylara bölerken **en büyük kalan yöntemini** kullandım. Herkesin payı önce aşağı yuvarlanıyor, eksik kalan kuruşlar en büyük küsurat kimdeyse ona veriliyor. Böylece paylar toplamı her zaman tam olarak koli fiyatına eşit çıkıyor. Bir kuruş bile kaybolmuyor ya da fazladan çıkmıyor.
